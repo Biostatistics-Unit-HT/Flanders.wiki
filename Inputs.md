@@ -1,8 +1,8 @@
 # Fine-mapping inputs
 
-## GWAS
+## GWAS summary statistics
 
-## LD reference panel
+## Genotypes for LD reference panel
 
 ## Metadata and GWAS-specific parameters table
 
