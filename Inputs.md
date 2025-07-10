@@ -25,8 +25,8 @@ Column | Description | Type | Required
 `sdY` | For *quantitative* traits: the population standard deviation of the trait. Can be `1` if trait is standardised. | Numeric/`NA` | Optional for *quantitative* traits -  if not provided, will be approximated using beta, variance of beta, sample size (N) and MAF. NA for *binary* traits
 `s` | For *binary* traits: the proportion of samples that are cases. | Numeric (0–1)/`NA` | Mandatory for *binary* traits. NA for *quantitative* traits
 `grch` | Genomic build of the GWAS summary statistics (i.e., 37 or 38). | Integer | Mandatory
-`p_thresh1` | Nominal p-value threshold to define borders of association regions (suggested: 1e-05). | Numeric | Mandatory
-`p_thresh2` | Nominal p-value threshold to retain significant association regions (suggested: 5e-08). | Numeric | Mandatory
+`p_thresh1` | Nominal p-value threshold to retain significant association regions (suggested: 5e-08). | Numeric | Mandatory
+`p_thresh2` | Nominal p-value threshold to define borders of association regions (suggested: 1e-05). | Numeric | Mandatory
 `hole` | Minimum base-pair distance to separate independent loci (suggested: 250000). | Integer | Mandatory
 `bfile` | Path and file name prefix to PLINK binary files (.bed/.bim/.fam) used for LD computation. | File path and name prefix (string) | Mandatory
 `maf` | Minor allele frequency threshold; variants below this value are excluded. | Numeric (0–1) | Mandatory
