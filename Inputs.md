@@ -33,4 +33,5 @@ Column | Description | Type | Required
 `is_molQTL` | Boolean flag indicating whether the trait is molecular QTL (e.g. eQTL, pQTL). | `TRUE`/`FALSE` | Mandatory
 `key` | When `is_molQTL` is `TRUE`, name of the column identifying the individual traits (e.g., genes, proteins). | String/`NA` | Mandatory if `is_molQTL` is `TRUE`. NA if `is_molQTL` is `FALSE`
 `cs_thresh` | Posterior inclusion probability (PIP) threshold for defining credible sets (e.g., 0.99). | Numeric (0–1) | Mandatory
-`grch_bfile` | Genome build of reference genotype PLINK files (should match `grch` if no liftover is used). | Integer (37 or 38) | Mandatory
+`grch_bfile` | Genome build of LD reference PLINK files (should match `grch` if no liftover is used). | Integer (37 or 38) | Mandatory
+`process_bfile` | Boolean flag indicating whether the LD reference PLINK files provided have already been previously processed by the pipeline or not. | `TRUE`/`FALSE` | Optional
