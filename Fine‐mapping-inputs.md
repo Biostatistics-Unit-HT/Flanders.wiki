@@ -1,5 +1,3 @@
-# Fine-mapping inputs
-
 ## GWAS summary statistics
 
 ## Genotypes for LD reference panel
