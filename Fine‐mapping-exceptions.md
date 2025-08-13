@@ -16,7 +16,7 @@ Even after iteratively relaxing the model parameters — specifically reducing t
 
 ## NOT_FINEMAPPED_no_variants_from_locus_in_LD_ref.tsv
 
-This report lists all loci where no SNP overlap was found between the GWAS summary statistics and the LD reference panel, resulting in exclusion from fine-mapping
+This report lists all loci where no SNP overlap was found between the GWAS summary statistics and the LD reference panel, resulting in exclusion from fine-mapping.
 
 ---
 
