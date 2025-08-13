@@ -14,6 +14,12 @@ Even after iteratively relaxing the model parameters — specifically reducing t
 
 ---
 
+## NOT_FINEMAPPED_no_variants_from_locus_in_LD_ref.tsv
+
+This report lists all loci where no SNP overlap was found between the GWAS summary statistics and the LD reference panel, resulting in exclusion from fine-mapping
+
+---
+
 ## FINEMAPPED_L1_IBSS_algorithm_did_not_converge.tsv
 
 This report lists all loci for which the Iterative Bayesian Stepwise Selection (IBSS) algorithm, as implemented in [SuSiE-RSS](https://stephenslab.github.io/susieR/reference/susie_rss.html), failed to converge within the specified number of iterations.
