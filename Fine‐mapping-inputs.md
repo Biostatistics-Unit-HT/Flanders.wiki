@@ -14,14 +14,14 @@ Column | Description | Type | Required
 `rsid_lab` | Name of the rsID or other SNP identifier column in the GWAS summary statistics. | String | Mandatory
 `a1_lab` | Name of the effect allele column. | String | Mandatory
 `a0_lab` | Name of the non-effect allele column. | String | Mandatory
-`freq_lab` | Name of the effect allele frequency column. | String/`NA` | Optional - if not provided, will be calculated from the PLINK bfiles
-`n_lab` | Name of the sample size column. | String/`NA` | Optional - if not provided, will be calculated using MAF and standard error of effect
+`freq_lab` | Name of the effect allele frequency column. | String/`NA` | Mandatory. If not available in the GWAS summary statistics, set to `NA` and it will be calculated from the PLINK bfiles
+`n_lab` | Name of the sample size column. | String/`NA` | Mandatory. - If not available in the GWAS summary statistics, set to `NA` and it will be calculated using MAF and standard error of effect
 `effect_lab` | Name of the effect size column (e.g., beta or odds ratio). | String | Mandatory
 `se_lab` | Name of the effect standard error column. | String | Mandatory
 `pvalue_lab` | Name of the p-value column; can be nominal or log10-transformed. | String | Mandatory
 `type` | Type of trait or phenotype: `quant` for quantitative traits or `cc` for binary/case-control traits. | `quant` or `cc` | Mandatory
-`sdY` | For *quantitative* traits: the population standard deviation of the trait. Can be `1` if trait is standardised. | Numeric/`NA` | Optional for *quantitative* traits -  if not provided, will be approximated using beta, variance of beta, sample size (N) and MAF. NA for *binary* traits
-`s` | For *binary* traits: the proportion of samples that are cases. | Numeric (0–1)/`NA` | Mandatory for *binary* traits. NA for *quantitative* traits
+`sdY` | For **quantitative** traits: the population standard deviation of the trait. Is `1` if trait is standardised. | Numeric/`NA` | Mandatory. For **quantitative** traits -  if set to `NA`, it will be approximated using beta, variance of beta, sample size (N) and MAF. `NA` for **binary** traits
+`s` | Mandatory. For **binary** traits: the proportion of samples that are cases. `NA` for **quantitative** traits. | Numeric (0–1)/`NA` | Mandatory for **binary** traits. NA for **quantitative** traits
 `grch` | Genomic build of the GWAS summary statistics (i.e., 37 or 38). | Integer | Mandatory
 `p_thresh1` | Nominal p-value threshold to retain significant association regions (suggested: 5e-08). | Numeric | Mandatory
 `p_thresh2` | Nominal p-value threshold to define borders of association regions (suggested: 1e-05). | Numeric | Mandatory
@@ -29,7 +29,7 @@ Column | Description | Type | Required
 `bfile` | Path and file name prefix to PLINK binary files (.bed/.bim/.fam) used for LD computation. | File path and name prefix (string) | Mandatory
 `maf` | Minor allele frequency threshold; variants below this value are excluded. | Numeric (0–1) | Mandatory
 `is_molQTL` | Boolean flag indicating whether the trait is molecular QTL (e.g. eQTL, pQTL). | `TRUE`/`FALSE` | Mandatory
-`key` | When `is_molQTL` is `TRUE`, name of the column identifying the individual traits (e.g., genes, proteins). | String/`NA` | Mandatory if `is_molQTL` is `TRUE`. NA if `is_molQTL` is `FALSE`
+`key` | When `is_molQTL` is `TRUE`, name of the column identifying the individual traits (e.g., genes, proteins). | String/`NA` | Mandatory. Set to `NA` if `is_molQTL` is `FALSE`
 `cs_thresh` | Posterior inclusion probability (PIP) threshold for defining credible sets (e.g., 0.99). | Numeric (0–1) | Mandatory
 `grch_bfile` | Genome build of LD reference PLINK files (should match `grch` if no liftover is used). | Integer (37 or 38) | Mandatory
 `process_bfile` | Boolean flag indicating whether the LD reference PLINK files provided need to be liftedover and/or processed by the pipeline. Can be set to `FALSE` to re-use files that have been previously processed. | `TRUE`/`FALSE` | Optional
