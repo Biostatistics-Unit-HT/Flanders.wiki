@@ -1,9 +1,18 @@
 ## GWAS summary statistics
 
+
 ## Genotypes for LD reference panel
 
-## Metadata and GWAS-specific parameters table
+Specify the path and shared filename prefix of the LD reference panel in the bfile column of the metadata and GWAS-specific parameters table, **without the file extension**. For example, use `/path/to/reference_panel` for either:
 
+* PLINK 1: `reference_panel.bed`, `reference_panel.bim` and `reference_panel.fam`
+
+* PLINK 2: `reference_panel.pgen`, `reference_panel.pvar` and `reference_panel.psam`
+
+All three files for the selected format must be present. The pipeline automatically detects the format; **if complete filesets for both formats share the same path and prefix, PLINK 2 is used**.
+
+
+## Metadata and GWAS-specific parameters table
 
 Column | Description | Type | Required
 -- | -- | -- | --
